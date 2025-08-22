@@ -13,3 +13,16 @@ startbtn.addEventListener("click",()=>{
   const price= document.querySelector("#pricing");
   price.scrollIntoView({behaviour: "smooth"})
 })
+const sections = document.querySelectorAll("section");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");  // fade in
+        } else {
+          entry.target.classList.remove("show"); // fade out
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));

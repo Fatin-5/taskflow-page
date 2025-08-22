@@ -46,7 +46,14 @@ section {
   padding: 100px 40px;
   max-width: 1000px;
   margin: auto;
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s ease-out, transform 1s ease-out;
 }
+ section.show {
+  opacity: 1;
+  transform: translateY(0);
+    }
 
 .feature-grid , .review-grid, .pricing{
     display: grid;
